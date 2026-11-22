@@ -6,6 +6,7 @@
     <title>Kontak Kopi Nusa - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/form.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -28,45 +29,75 @@
         <h1>Kontak Kopi Nusa</h1>
         <p>Silakan kirim pertanyaan tentang produk, pesanan, atau kerja sama.</p>
 
-        <form id="form-kontak" action="#" method="post">
+        <p id="status-form" class="form-feedback" aria-live="polite">Isi form kontak dengan lengkap.</p>
+
+        <form id="form-kontak" action="#" method="post" novalidate>
             <div class="field">
                 <label for="nama">Nama lengkap</label>
-                <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" />
+                <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error" />
+                <p id="nama-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required />
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+                <p id="email-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+                <label for="telepon">Nomor telepon / WhatsApp</label>
+                <input id="telepon" name="telepon" type="tel" autocomplete="tel" required pattern="^(?:\+62|62|0)[2-9][0-9]{7,11}$" placeholder="08xxxxxxxxxx" aria-describedby="telepon-error" />
+                <p id="telepon-error" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="field">
                 <label for="paket">Paket yang diminati</label>
-                <select id="paket" name="paket" required>
+                <select id="paket" name="paket" required aria-describedby="paket-error">
                     <option value="">Pilih paket</option>
                     <option value="rumahan">Paket rumahan</option>
                     <option value="kantor">Paket kantor</option>
                     <option value="reseller">Paket reseller</option>
                 </select>
+                <p id="paket-error" class="field-error" aria-live="polite"></p>
             </div>
 
-            <fieldset>
+            <fieldset aria-describedby="topik-error">
                 <legend>Topik pertanyaan</legend>
                 <label><input type="radio" name="topik" value="produk" required /> Informasi produk</label>
                 <label><input type="radio" name="topik" value="pesanan" /> Status pesanan</label>
                 <label><input type="radio" name="topik" value="kerja-sama" /> Kerja sama</label>
             </fieldset>
+            <p id="topik-error" class="field-error" aria-live="polite"></p>
 
             <div class="field">
-                <label for="pesan">Pesan</label>
-                <textarea id="pesan" name="pesan" rows="5" required minlength="10"></textarea>
+                <label for="pesan">Pesan (minimal 20 karakter)</label>
+                <textarea id="pesan" name="pesan" rows="5" required minlength="20" aria-describedby="pesan-error"></textarea>
+                <p id="pesan-error" class="field-error" aria-live="polite"></p>
             </div>
 
-            <button type="submit">Tampilkan Preview</button>
+            <div class="field checkbox-field">
+                <label for="setuju">
+                    <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
+                    Saya mengonfirmasi bahwa data yang diisi benar dan setuju untuk diproses.
+                </label>
+                <p id="setuju-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="btn-submit">Tampilkan Preview</button>
+                <button type="button" id="btn-simpan-preferensi" class="button-secondary">Simpan Preferensi</button>
+                <button type="button" id="btn-hapus-preferensi" class="button-secondary">Hapus Preferensi</button>
+            </div>
         </form>
+
+        <section class="preference-status-box" aria-labelledby="preferensi-title">
+            <h2 id="preferensi-title" class="sr-only">Status Preferensi Kontak</h2>
+            <p id="preferensi-info" class="preference-info">Preferensi belum dimuat.</p>
+        </section>
 
         <section aria-labelledby="preview-title">
             <h2 id="preview-title">Preview Data</h2>
-            <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
+            <pre id="preview-form" aria-live="polite">Data form akan muncul setelah form valid dan tombol dikirim.</pre>
         </section>
     </main>
 
