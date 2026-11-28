@@ -706,6 +706,41 @@ tbody tr:hover {
   margin-bottom: var(--space-3);
 }
 
+.catalog-status {
+  margin: var(--space-2) 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.catalog-status.loading {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.catalog-status.success {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.catalog-status.empty {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.catalog-status.error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
 #produk-ringkasan {
   display: inline-block;
   margin: var(--space-2) 0 0;
@@ -715,6 +750,21 @@ tbody tr:hover {
   border-radius: var(--radius-md);
   font-weight: 600;
   color: var(--color-primary-strong);
+}
+
+.catalog-card-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+}
+
+.product-description {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0 0 var(--space-2);
 }
 
 .js-product-grid {
@@ -864,6 +914,10 @@ tbody tr:hover {
   margin-top: var(--space-3);
   margin-bottom: var(--space-4);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.js-featured-card:empty {
+  display: none;
 }
 
 .js-featured-card .featured-badge {

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Kopi Nusa - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -38,7 +38,8 @@
             <div class="section-header">
                 <p class="eyebrow">Data JavaScript</p>
                 <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-                <p id="produk-ringkasan" class="produk-status">Data produk akan dimuat melalui JavaScript.</p>
+                <p id="catalog-status" class="catalog-status" aria-live="polite">Memuat data produk...</p>
+                <p id="produk-ringkasan" class="produk-status">Menunggu data produk.</p>
             </div>
             <div class="filter-bar" role="group" aria-label="Filter kategori produk">
                 <span class="filter-label">Kategori:</span>
@@ -54,7 +55,7 @@
                 <button type="button" class="filter-button" data-filter-stok="Stok terbatas">Stok terbatas</button>
                 <button type="button" class="filter-button" data-filter-stok="Habis">Habis</button>
             </div>
-            <div id="produk-unggulan" class="js-featured-card"></div>
+            <div id="produk-unggulan" class="js-featured-card">Produk unggulan akan muncul setelah data dimuat.</div>
             <div id="produk-dinamis" class="js-product-grid" aria-live="polite"></div>
         </section>
 

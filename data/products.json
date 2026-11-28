@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nama": "Arabika Gayo",
+    "kategori": "Kopi",
+    "harga": 85000,
+    "stok": 12,
+    "unggulan": true,
+    "diskonPersen": 10,
+    "deskripsi": "Biji kopi arabika dataran tinggi dengan karakter floral lembut dan keasaman seimbang.",
+    "gambar": "assets/images/etalase-kopi.png",
+    "alt": "Kemasan biji kopi Arabika Gayo di etalase Kopi Nusa"
+  },
+  {
+    "id": 2,
+    "nama": "Robusta Temanggung",
+    "kategori": "Kopi",
+    "harga": 65000,
+    "stok": 4,
+    "unggulan": false,
+    "diskonPersen": 0,
+    "deskripsi": "Kopi robusta sangrai medium-dark berbody tebal dengan aroma cokelat pekat untuk seduh harian.",
+    "gambar": "assets/images/art-latte.png",
+    "alt": "Sajian kopi Robusta Temanggung hangat"
+  },
+  {
+    "id": 3,
+    "nama": "Paket Seduh Rumahan",
+    "kategori": "Bundling",
+    "harga": 125000,
+    "stok": 0,
+    "unggulan": true,
+    "diskonPersen": 15,
+    "deskripsi": "Bundling hemat berisi kopi bubuk 250 gram, kertas filter manual brew, dan panduan seduh praktis.",
+    "gambar": "assets/images/proses-seduh.png",
+    "alt": "Perlengkapan seduh manual Paket Seduh Rumahan"
+  },
+  {
+    "id": 4,
+    "nama": "Cold Brew Aren",
+    "kategori": "Kopi",
+    "harga": 22000,
+    "stok": 8,
+    "unggulan": false,
+    "diskonPersen": 0,
+    "deskripsi": "Kopi seduh dingin siap minum dengan perpaduan manis alami gula aren khas Nusantara.",
+    "gambar": "assets/images/aren-cold-brew.png",
+    "alt": "Botol dan gelas es Cold Brew Aren segar"
+  }
+]

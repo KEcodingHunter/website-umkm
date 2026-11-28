@@ -111,7 +111,6 @@ function buatElemenHarga(produk) {
   return harga;
 }
 
-// Membuat elemen kartu produk menggunakan DOM API tanpa innerHTML
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
   card.classList.add("js-product-card", "product-card");
@@ -223,7 +222,6 @@ function renderUnggulan() {
   wadahUnggulan.append(label, konten);
 }
 
-// Merender daftar produk sesuai filter kategori dan stok yang aktif
 function renderProduk(kategoriAktif = statusFilter.kategori, stokAktif = statusFilter.stok) {
   if (!produkGrid || !produkStatus) {
     return;
