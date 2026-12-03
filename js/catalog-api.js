@@ -90,22 +90,30 @@ function createPriceElement(product) {
 }
 
 function createEmptyState(message) {
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("col-12");
+
   const pesan = document.createElement("p");
   pesan.classList.add("empty-state");
   pesan.textContent = message;
-  return pesan;
+
+  wrapper.append(pesan);
+  return wrapper;
 }
 
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("js-product-card", "product-card");
+  const col = document.createElement("article");
+  col.classList.add("col-md-6", "col-lg-4");
   if (product.id !== undefined) {
-    card.dataset.productId = String(product.id);
+    col.dataset.productId = String(product.id);
   }
+
+  const card = document.createElement("div");
+  card.classList.add("card", "product-card", "js-product-card", "h-100", "shadow-sm");
 
   if (product.gambar) {
     const img = document.createElement("img");
-    img.classList.add("catalog-card-image");
+    img.classList.add("card-img-top", "catalog-card-image");
     img.src = product.gambar;
     img.alt = product.alt || `Foto produk ${product.nama}`;
     img.width = 400;
@@ -114,29 +122,34 @@ function createProductCard(product) {
     card.append(img);
   }
 
+  const body = document.createElement("div");
+  body.classList.add("card-body", "d-flex", "flex-column", "gap-2");
+
   const status = statusStok(product.stok);
   const badge = document.createElement("span");
-  badge.classList.add("stock-badge");
+  badge.classList.add("badge", "stock-badge", "align-self-start");
   if (status.className) {
     badge.classList.add(status.className);
   }
   badge.textContent = status.label;
 
   const nama = document.createElement("h3");
+  nama.classList.add("h5", "card-title", "mb-0");
   nama.textContent = product.nama;
 
   const kategori = document.createElement("p");
-  kategori.classList.add("category-text");
+  kategori.classList.add("category-text", "mb-0");
   kategori.textContent = `${product.kategori} — ${labelKategori(product.kategori)}`;
 
   const deskripsi = document.createElement("p");
-  deskripsi.classList.add("product-description");
+  deskripsi.classList.add("card-text", "product-description", "mb-0");
   deskripsi.textContent = product.deskripsi || "";
 
   const harga = createPriceElement(product);
+  harga.classList.add("mb-2");
 
   const footer = document.createElement("div");
-  footer.classList.add("card-footer");
+  footer.classList.add("card-footer", "mt-auto");
 
   const infoStok = document.createElement("span");
   infoStok.classList.add("stock-count");
@@ -150,18 +163,20 @@ function createProductCard(product) {
 
   const tombolSembunyikan = document.createElement("button");
   tombolSembunyikan.type = "button";
-  tombolSembunyikan.classList.add("ghost-button");
+  tombolSembunyikan.classList.add("btn", "btn-sm", "btn-outline-secondary", "ghost-button", "align-self-start");
   tombolSembunyikan.textContent = "Sembunyikan";
   tombolSembunyikan.addEventListener("click", () => {
-    card.remove();
+    col.remove();
     if (produkRingkasan && produkGrid) {
       const sisaKartu = produkGrid.querySelectorAll(".js-product-card").length;
       produkRingkasan.textContent = `Kartu "${product.nama}" disembunyikan sementara (${sisaKartu} kartu tampil di layar, total data tetap ${products.length} produk).`;
     }
   });
 
-  card.append(badge, nama, kategori, deskripsi, harga, footer, tombolSembunyikan);
-  return card;
+  body.append(badge, nama, kategori, deskripsi, harga, footer, tombolSembunyikan);
+  card.append(body);
+  col.append(card);
+  return col;
 }
 
 function renderFeaturedProduct(items) {
