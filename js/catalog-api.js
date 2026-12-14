@@ -103,7 +103,7 @@ function createEmptyState(message) {
 
 function createProductCard(product) {
   const col = document.createElement("article");
-  col.classList.add("col-md-6", "col-lg-4");
+  col.classList.add("col-md-6");
   if (product.id !== undefined) {
     col.dataset.productId = String(product.id);
   }
@@ -166,10 +166,18 @@ function createProductCard(product) {
   tombolSembunyikan.classList.add("btn", "btn-sm", "btn-outline-secondary", "ghost-button", "align-self-start");
   tombolSembunyikan.textContent = "Sembunyikan";
   tombolSembunyikan.addEventListener("click", () => {
-    col.remove();
-    if (produkRingkasan && produkGrid) {
-      const sisaKartu = produkGrid.querySelectorAll(".js-product-card").length;
-      produkRingkasan.textContent = `Kartu "${product.nama}" disembunyikan sementara (${sisaKartu} kartu tampil di layar, total data tetap ${products.length} produk).`;
+    const finishRemoval = () => {
+      col.remove();
+      if (produkRingkasan && produkGrid) {
+        const sisaKartu = produkGrid.querySelectorAll(".js-product-card").length;
+        produkRingkasan.textContent = `Kartu "${product.nama}" disembunyikan sementara (${sisaKartu} kartu tampil di layar, total data tetap ${products.length} produk).`;
+      }
+    };
+
+    if (window.KopiNusaMotion) {
+      window.KopiNusaMotion.animateCardRemove(col, finishRemoval);
+    } else {
+      finishRemoval();
     }
   });
 
@@ -253,6 +261,9 @@ function renderProducts(items) {
     produkGrid.append(createEmptyState(emptyMsg));
     produkRingkasan.textContent = `${labelKat}${infoStok} menampilkan 0 produk dari ${products.length} total produk.`;
     setStatus("empty", emptyMsg);
+    if (window.KopiNusaMotion) {
+      window.KopiNusaMotion.animateCatalogCards(produkGrid);
+    }
     return;
   }
 
@@ -261,7 +272,11 @@ function renderProducts(items) {
   });
 
   produkRingkasan.textContent = `${labelKat}${infoStok} menampilkan ${items.length} produk dari ${products.length} total produk.`;
-  setStatus("success", `${products.length} produk berhasil dimuat dari data JSON (${items.length} ditampilkan).`);
+  setStatus("success", `${products.length} produk berhasil dimuat (${items.length} ditampilkan).`);
+
+  if (window.KopiNusaMotion) {
+    window.KopiNusaMotion.animateCatalogCards(produkGrid);
+  }
 }
 
 function applyFilter(category = activeCategory, stock = activeStock) {

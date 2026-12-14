@@ -72,6 +72,18 @@ function validasiTopik() {
   return true;
 }
 
+function setFormFeedback(state, message) {
+  if (!formFeedback) return;
+  formFeedback.textContent = message;
+  formFeedback.classList.remove("success", "error");
+  if (state === "success" || state === "error") {
+    formFeedback.classList.add(state);
+  }
+  if (window.KopiNusaMotion && (state === "success" || state === "error")) {
+    window.KopiNusaMotion.animateFeedback(formFeedback, state);
+  }
+}
+
 function tampilkanPreview() {
   if (!form || !preview) return;
   const data = new FormData(form);
@@ -85,9 +97,9 @@ function tampilkanPreview() {
     `Persetujuan: ${data.get("setuju") ? "Disetujui" : "Belum disetujui"}`,
   ].join("\n");
 
-  if (formFeedback) {
-    formFeedback.textContent = "Form valid. Preview berhasil dibuat.";
-    formFeedback.classList.add("success");
+  setFormFeedback("success", "Form valid. Preview berhasil dibuat.");
+  if (window.KopiNusaMotion) {
+    window.KopiNusaMotion.animateFeedback(preview, "success");
   }
 }
 
@@ -105,10 +117,7 @@ function simpanPreferensi() {
     if (preferensiInfo) {
       preferensiInfo.textContent = `Preferensi tersimpan (Paket: "${preferensi.paket || "-"}", Topik: "${preferensi.topik || "-"}") pada ${new Date(preferensi.updatedAt).toLocaleTimeString("id-ID")}.`;
     }
-    if (formFeedback) {
-      formFeedback.textContent = "Preferensi kontak berhasil disimpan ke localStorage.";
-      formFeedback.classList.add("success");
-    }
+    setFormFeedback("success", "Preferensi kontak berhasil disimpan ke localStorage.");
   } catch (error) {
     console.warn("Gagal menyimpan preferensi ke localStorage.", error);
   }
@@ -156,10 +165,7 @@ function hapusPreferensi() {
     if (preferensiInfo) {
       preferensiInfo.textContent = "Preferensi kosong dan tidak error.";
     }
-    if (formFeedback) {
-      formFeedback.textContent = "Preferensi lokal berhasil dihapus.";
-      formFeedback.classList.remove("success");
-    }
+    setFormFeedback("neutral", "Preferensi lokal berhasil dihapus.");
   } catch (error) {
     console.warn("Gagal menghapus preferensi.", error);
   }
@@ -190,10 +196,7 @@ if (form) {
     const topikValid = validasiTopik();
 
     if (!semuaValid || !topikValid || !form.checkValidity()) {
-      if (formFeedback) {
-        formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
-        formFeedback.classList.remove("success");
-      }
+      setFormFeedback("error", "Periksa kembali bagian yang ditandai.");
       form.reportValidity();
       const firstInvalid = form.querySelector(":invalid");
       if (firstInvalid) {

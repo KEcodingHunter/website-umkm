@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Galeri Kopi Nusa - Website UMKM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="js/animations.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -23,22 +29,27 @@
     </header>
     <main id="konten" class="page">
         <h1>Galeri Kopi Nusa</h1>
-        
+        <p class="page-lead">Dokumentasi etalase produk dan proses penyeduhan manual di kedai kami.</p>
+
         <section aria-labelledby="media-title">
             <h2 id="media-title">Media Usaha</h2>
             <div class="gallery-grid">
                 <figure class="media-card">
-                    <img src="assets/images/etalase-kopi.png" alt="Etalase Kopi Nusa berisi kemasan kopi lokal" width="600" height="400" loading="lazy" />
+                    <div class="media-frame">
+                        <img src="assets/images/etalase-kopi.png" alt="Etalase Kopi Nusa berisi kemasan kopi lokal" width="600" height="400" loading="lazy" />
+                    </div>
                     <figcaption>Etalase produk membantu pelanggan mengenali pilihan kopi.</figcaption>
                 </figure>
                 <figure class="media-card">
-                    <img src="assets/images/proses-seduh.png" alt="Barista menuang air panas ke dripper kopi" width="600" height="400" loading="lazy" />
+                    <div class="media-frame">
+                        <img src="assets/images/proses-seduh.png" alt="Barista menuang air panas ke dripper kopi" width="600" height="400" loading="lazy" />
+                    </div>
                     <figcaption>Proses seduh manual menjadi bagian dari cerita produk.</figcaption>
                 </figure>
             </div>
         </section>
-        
-        <section aria-labelledby="audio-title">
+
+        <section class="audio-showcase" aria-labelledby="audio-title">
             <h2 id="audio-title">Nada Penanda Kedai</h2>
             <p id="audio-note">Nada uji singkat memastikan elemen audio dan kontrol browser dapat diperiksa.</p>
             <audio controls aria-describedby="audio-note" src="assets/sound/acumalaka.wav">
@@ -49,6 +60,6 @@
     <footer class="site-footer">
         <p>&copy; 2026 Kopi Nusa. Data pada halaman ini bersifat dummy.</p>
     </footer>
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
